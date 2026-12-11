@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Father's Garage | Automotive Academy</title>
+<style>
+:root{--bg:#101820;--panel:#192630;--panel2:#223440;--ink:#f3f6f7;--muted:#b7c4ca;--accent:#f0a43a;--line:#3b505c;--good:#8bd5a5;--bad:#f2a3a3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px max(18px,calc((100vw - 1050px)/2));background:linear-gradient(120deg,#172833,#263b46);border-bottom:1px solid var(--line)}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:8px 0}h2{font-size:24px;margin:0 0 10px}h3{margin:0 0 8px;font-size:18px}.sub{color:var(--muted);max-width:680px;margin:0}
+main{max-width:1050px;margin:auto;padding:18px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab,button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--panel2);color:var(--ink)}.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#1c2328;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.muted{color:var(--muted)}.big{font-size:28px;font-weight:850}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);font-size:12px;margin:3px 4px 3px 0}
+button.primary{background:var(--accent);color:#1b242a;border-color:var(--accent);font-weight:800}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lesson-nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.lesson-nav button{font-size:14px}.lesson-nav button.active{border-color:var(--accent);outline:2px solid #f0a43a55}
+.diagram{background:#111b22;border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0}.diagram svg{width:100%;height:auto;max-height:235px}.step{border-left:3px solid var(--accent);padding:7px 0 7px 13px;margin:10px 0}.answer{display:block;width:100%;text-align:left;margin:8px 0;background:#1b2a34}.answer.correct{border-color:var(--good)}.answer.wrong{border-color:var(--bad)}.feedback{padding:12px;border-radius:12px;background:#111b22;margin-top:10px;min-height:48px}.progress{height:9px;background:#344650;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}.hidden{display:none!important}footer{max-width:1050px;margin:10px auto 30px;padding:0 18px;color:var(--muted);font-size:13px}
+input{background:#111b22;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;max-width:100%}
+@media(min-width:700px){main{padding-top:25px}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}}
+</style>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/icons/icon-192.png">
+</head>
+<body>
+<header><div class="hero"><div><div class="brand">FATHER'S GARAGE • AUTOMOTIVE MECHANIC ACADEMY</div><h1>Learn the machine.<br>Understand the craft. 🔧</h1><p class="sub">A beginner-friendly, hands-on learning academy for classic muscle, modern performance cars, imports, and trucks. No shame, no rushing—learn it, try it, try again.</p></div><div class="card" style="margin:0;min-width:145px"><div class="eyebrow">Your progress</div><div class="big" id="points">0 XP</div><div class="muted" id="completed">0 lessons completed</div></div></div></header>
+<main>
+<nav class="tabs" aria-label="Academy sections">
+<button class="tab" data-tab="home" aria-selected="true">🏁 Home</button>
+<button class="tab" data-tab="learn" aria-selected="false">📚 Academy</button>
+<button class="tab" data-tab="manual" aria-selected="false">🕹️ Manual gearbox</button>
+<button class="tab" data-tab="auto" aria-selected="false">⚙️ Automatic gearbox</button>
+<button class="tab" data-tab="garage" aria-selected="false">🚗 Vehicle library</button>
+<button class="tab" data-tab="business" aria-selected="false">📈 Business & ASE Pathway</button>
+</nav>
+<section id="home">
+<div class="grid">
+<div class="card"><div class="eyebrow">Start here</div><h2>How a car sends power to its wheels</h2><p class="muted">The engine makes rotating power. The transmission changes how that power is delivered. The differential lets driven wheels turn at different speeds in a corner.</p><button class="primary" data-go="learn">Start the academy →</button></div>
+<div class="card"><div class="eyebrow">Two ways to transmit power</div><h2>Manual vs. automatic</h2><p class="muted">A manual usually uses a driver-operated friction clutch. A conventional automatic usually uses a torque converter and internal clutch packs. Both connect engine power to the drivetrain, but they do it differently.</p><div><span class="pill">Clutch</span><span class="pill">Pressure plate</span><span class="pill">Torque converter</span><span class="pill">Hydraulics</span></div></div>
+<div class="card"><div class="eyebrow">Our garage philosophy</div><h2>Wrong answers are part of learning.</h2><p class="muted">You'll get another attempt, a clearer explanation, and a hint. Progress is about understanding—not speed or embarrassment.</p></div>
+</div>
+<div class="card"><h2>Full academy roadmap</h2><div class="grid">
+<div><h3>🔩 Foundations</h3><p class="muted">Tools, fasteners, safety, measurements, shop practices.</p></div>
+<div><h3>🔥 Engine systems</h3><p class="muted">OHV, SOHC, DOHC, V8s, inline engines, fuel, ignition, cooling, lubrication.</p></div>
+<div><h3>🕹️ Drivetrain</h3><p class="muted">Manual and automatic transmissions, clutches, torque converters, differentials, driveshafts.</p></div>
+<div><h3>🏎️ Performance</h3><p class="muted">Turbochargers, superchargers, wastegates, boost control, tuning, headers, exhaust.</p></div>
+<div><h3>🛞 Chassis</h3><p class="muted">Suspension, coilovers, steering, camber, caster, toe, brakes, tires.</p></div>
+<div><h3>⚡ Electrical & diagnosis</h3><p class="muted">Batteries, charging, starting, sensors, wiring, scan tools, troubleshooting.</p></div>
+</div></div>
+</section>
+<section id="learn" class="hidden">
+<div class="card"><div class="eyebrow">Guided lessons</div><h2>Transmission fundamentals</h2><p class="muted">Start with the shared idea, then explore the two major transmission types. Pick any lesson below.</p><div class="progress"><span id="lessonProgress"></span></div><div class="lesson-nav" id="lessonNav"></div><div id="lessonBody"></div></div>
+</section>
+<section id="manual" class="hidden">
+<div class="card"><div class="eyebrow">Interactive learning lab</div><h2>Manual transmission: follow the clutch</h2><p class="muted">This simplified animation shows the relationship between the engine, clutch, gearbox, and wheels. Tap the pedal to see what changes. It is a teaching model, not a real-time mechanical simulator.</p>
+<div class="diagram"><svg viewBox="0 0 700 190" role="img" aria-label="Engine connects through clutch to gearbox and wheels"><g font-family="system-ui" text-anchor="middle" fill="#f3f6f7"><rect x="12" y="48" width="135" height="75" rx="12" fill="#34505e" stroke="#8aa1ad"/><text x="79" y="80" font-size="18">ENGINE</text><text x="79" y="102" font-size="12">flywheel</text><rect x="190" y="48" width="125" height="75" rx="12" fill="#5c482b" stroke="#f0a43a"/><text x="252" y="80" font-size="18">CLUTCH</text><text x="252" y="102" font-size="12" id="clutchState">engaged</text><rect x="358" y="48" width="135" height="75" rx="12" fill="#34505e" stroke="#8aa1ad"/><text x="425" y="80" font-size="18">GEARBOX</text><text x="425" y="102" font-size="12">selected ratio</text><rect x="536" y="48" width="150" height="75" rx="12" fill="#34505e" stroke="#8aa1ad"/><text x="611" y="80" font-size="18">WHEELS</text><text x="611" y="102" font-size="12">road movement</text><g stroke="#f0a43a" stroke-width="5" fill="none"><path d="M147 85 H190 M315 85 H358 M493 85 H536"/></g><g id="powerFlow" stroke="#8bd5a5" stroke-width="7" stroke-linecap="round"><path d="M20 145 H675"/></g><text x="350" y="174" font-size="12" fill="#b7c4ca" id="flowLabel">Power can pass through the engaged clutch.</text></g></svg></div>
+<div class="grid"><div><h3>Clutch pedal</h3><p class="muted">Pressing the pedal disengages the clutch so the engine can keep running while the gearbox is disconnected from engine drive.</p><button class="primary" id="pedal">Press clutch pedal</button></div><div><h3>Gas pedal</h3><p class="muted">The accelerator asks the engine for more or less power. It does not directly operate the clutch.</p><label class="muted" for="throttle">Throttle request: <strong id="throttleValue">25%</strong></label><input id="throttle" type="range" min="0" max="100" value="25" style="width:100%"></div></div>
+<div class="feedback" id="manualFeedback" aria-live="polite">Clutch engaged: engine torque can pass into the gearbox. Press the clutch pedal to temporarily interrupt that connection.</div></div>
+<div class="card"><h2>Manual clutch parts</h2><div class="grid">
+<div><h3>Flywheel</h3><p class="muted">A heavy disc bolted to the crankshaft. It provides a friction surface and helps smooth engine rotation.</p></div>
+<div><h3>Clutch disc</h3><p class="muted">A friction-lined disc splined to the transmission input shaft. When clamped, it transfers torque from the flywheel.</p></div>
+<div><h3>Pressure plate</h3><p class="muted">A spring-loaded assembly bolted to the flywheel. It clamps the clutch disc against the flywheel when engaged.</p></div>
+<div><h3>Release / throwout bearing</h3><p class="muted">Moves against the pressure-plate release mechanism when the pedal is pressed, allowing the clutch to disengage.</p></div>
+<div><h3>Clutch hydraulics</h3><p class="muted">Many vehicles use a master cylinder at the pedal and a slave cylinder or concentric slave cylinder at the transmission. Hydraulic fluid transmits pedal force.</p></div>
+<div><h3>Clutch fluid</h3><p class="muted">Often the specified brake fluid shared with or supplied from a brake-fluid reservoir. Always check the exact vehicle specification—never assume every system uses the same fluid.</p></div>
+</div></div>
+</section>
+<section id="auto" class="hidden">
+<div class="card"><div class="eyebrow">Interactive learning lab</div><h2>Automatic transmission: the torque converter</h2><p class="muted">A conventional automatic generally uses a fluid coupling called a torque converter between the engine and transmission. It allows the engine to keep running while the vehicle is stopped in Drive.</p>
+<div class="diagram"><svg viewBox="0 0 700 220" role="img" aria-label="Torque converter components: impeller, turbine, stator"><circle cx="350" cy="105" r="88" fill="#253b47" stroke="#f0a43a" stroke-width="5"/><circle cx="350" cy="105" r="65" fill="#1b2a34" stroke="#8aa1ad" stroke-width="2"/><circle cx="350" cy="105" r="15" fill="#f0a43a"/><path d="M350 40 Q410 50 415 95 Q385 75 350 85 Q315 75 285 95 Q290 50 350 40" fill="#557c8e" stroke="#b7c4ca"/><path d="M350 170 Q290 160 285 115 Q315 135 350 125 Q385 135 415 115 Q410 160 350 170" fill="#a36c31" stroke="#f0c27b"/><g font-family="system-ui" fill="#f3f6f7" font-size="13"><text x="350" y="12" text-anchor="middle">TORQUE CONVERTER (SIMPLIFIED)</text><text x="350" y="108" text-anchor="middle" font-size="10">hub</text><text x="470" y="58">Turbine</text><path d="M420 65 L465 61" stroke="#f3f6f7"/><text x="470" y="155">Impeller / pump</text><path d="M415 145 L465 150" stroke="#f3f6f7"/><text x="18" y="108">Stator redirects fluid</text><path d="M190 105 L275 105" stroke="#f3f6f7"/></g></svg></div>
+<div class="grid"><div><h3>What the parts do</h3><p class="muted"><strong>Impeller (pump):</strong> driven by the engine and moves transmission fluid. <strong>Turbine:</strong> receives fluid energy and turns the transmission input. <strong>Stator:</strong> redirects returning fluid to help multiply torque at low speed.</p></div><div><h3>Try the operating states</h3><div class="row"><button class="primary" data-state="idle">Stopped / idle</button><button data-state="launch">Taking off</button><button data-state="cruise">Cruising</button></div><p class="feedback" id="autoState" aria-live="polite">At a stop in Drive, the converter allows slip so the engine can idle while the vehicle is stationary.</p></div></div></div>
+<div class="card"><h2>Is a torque converter a clutch?</h2><p>A torque converter is not the same thing as the manual friction clutch. It is a hydrodynamic fluid coupling that transfers torque through moving transmission fluid. Many modern converters also contain a <strong>lockup clutch</strong>, which mechanically links the impeller housing to the turbine at suitable speeds to reduce slip and heat.</p><h3>What actually changes gears inside an automatic?</h3><p class="muted">In many conventional automatics, hydraulic pressure applies and releases internal multi-plate clutch packs and bands (depending on design) to hold or connect parts of planetary gearsets. The torque converter gets power into the transmission; the internal geartrain and friction elements select the ratios.</p></div>
+</section>
+<section id="garage" class="hidden">
+<div class="card"><div class="eyebrow">Vehicle library</div><h2>Choose a family to study</h2><p class="muted">The same core principles apply across vehicles, but parts, specifications, and procedures vary by year, engine, and transmission.</p><div class="grid">
+<div class="card"><h3>🏁 Classic American muscle</h3><p class="muted">Mustang, Camaro, Chevelle SS, GTO, Charger, Challenger, Barracuda.</p><span class="pill">1960s–1970s</span><span class="pill">Carburetors</span><span class="pill">Pushrod V8</span></div>
+<div class="card"><h3>🇺🇸 Domestic modern & trucks</h3><p class="muted">Mustang, Camaro, Corvette, F-150, Silverado, Ram, Bronco, Wrangler.</p><span class="pill">EFI</span><span class="pill">Automatic</span><span class="pill">Manual</span></div>
+<div class="card"><h3>🌏 Imports & tuners</h3><p class="muted">Supra, Skyline GT-R, 350Z/370Z, Evo, WRX STI, Civic Type R.</p><span class="pill">DOHC</span><span class="pill">Turbo</span><span class="pill">Variable valve timing</span></div>
+</div><p class="muted">Vehicle-specific repair instructions, torque values, fluid types, and adjustment procedures must be matched to the exact vehicle. This academy teaches principles; it does not replace a factory service manual.</p></div>
+</section>
+
+<section id="business" class="hidden">
+<div class="card">
+<div class="eyebrow">Professional pathway • From technician to shop owner</div>
+<h2>Business, ethics & entrepreneurship</h2>
+<p class="muted">A great technician must also know how to protect customers, run a safe shop, manage money, lead people, and build a business that can last.</p>
+<div class="grid">
+<div><h3>🤝 Business ethics</h3><p class="muted">Honest inspections, accurate estimates, customer authorization, explaining urgent vs. optional repairs, protecting customer property and data, avoiding unnecessary work, warranties, documentation, and handling mistakes transparently.</p></div>
+<div><h3>🧾 Service writing & customer care</h3><p class="muted">Repair orders, concern-cause-correction notes, labor guides, parts pricing, estimates, supplements, approvals, communication, comeback repairs, and complaint resolution.</p></div>
+<div><h3>💵 Shop finances</h3><p class="muted">Startup costs, cash flow, bookkeeping, profit and loss, balance sheets, taxes, payroll, parts inventory, labor rate, effective labor rate, gross profit, overhead, and break-even analysis.</p></div>
+<div><h3>🏢 Shop operations</h3><p class="muted">Choosing a location, zoning and permits, insurance, environmental rules, lifts and equipment, safety programs, workflow, scheduling, quality control, and recordkeeping.</p></div>
+<div><h3>👩‍🔧 Leadership & staffing</h3><p class="muted">Hiring, onboarding, training, fair policies, technician productivity, team communication, conflict resolution, performance reviews, and a respectful shop culture.</p></div>
+<div><h3>📣 Entrepreneurship & growth</h3><p class="muted">Business plans, market research, target customers, marketing, reputation, referrals, digital presence, pricing strategy, customer retention, expansion, and long-term planning.</p></div>
+</div>
+</div>
+<div class="card">
+<div class="eyebrow">Interactive shop-owner exercise</div><h2>Can this repair shop break even?</h2>
+<p class="muted">Try a simple monthly example. Change the numbers and calculate how much revenue is needed to cover the shop's fixed costs. This is a teaching exercise, not financial or tax advice.</p>
+<div class="grid">
+<label>Monthly fixed costs ($)<br><input id="fixedCosts" type="number" min="0" value="12000"></label>
+<label>Average contribution per billed labor hour ($)<br><input id="contribution" type="number" min="1" value="85"></label>
+<label>Expected billed labor hours per month<br><input id="hours" type="number" min="0" value="160"></label>
+</div>
+<div class="row" style="margin-top:12px"><button class="primary" id="calculateShop">Calculate</button><button id="resetShop">Reset example</button></div>
+<div class="feedback" id="shopResult" aria-live="polite">Enter the shop's fixed costs and contribution per billed hour, then calculate.</div>
+<p class="muted">Contribution per hour here means labor revenue after variable costs attributable to those hours. Real shops also earn parts gross profit and have other variable costs, so a full business plan needs more detailed accounting.</p>
+</div>
+<div class="card">
+<div class="eyebrow">ASE certification preparation pathway</div>
+<h2>Automobile & light truck A-series</h2>
+<p class="muted">The academy can prepare her against ASE's published test areas with lessons, task checklists, practice questions, case studies, and hands-on skill logs. These are academy assessments—not official ASE exams or credentials.</p>
+<div class="grid">
+<div><strong>A1 — Engine Repair</strong><p class="muted">Mechanical diagnosis, cylinder head and block, lubrication, cooling, timing, and engine assembly.</p></div>
+<div><strong>A2 — Automatic Transmission/Transaxle</strong><p class="muted">Hydraulics, torque converters, planetary gears, clutch packs, diagnosis, and repair.</p></div>
+<div><strong>A3 — Manual Drive Train & Axles</strong><p class="muted">Clutches, manual gearboxes, driveshafts, CV joints, differentials, and axles.</p></div>
+<div><strong>A4 — Suspension & Steering</strong><p class="muted">Alignment angles, steering systems, springs, dampers, joints, tires, and diagnosis.</p></div>
+<div><strong>A5 — Brakes</strong><p class="muted">Hydraulic brakes, disc and drum systems, ABS, parking brakes, inspection, and diagnosis.</p></div>
+<div><strong>A6 — Electrical/Electronic Systems</strong><p class="muted">Electrical theory, batteries, starting, charging, wiring, networks, and electronic diagnosis.</p></div>
+<div><strong>A7 — Heating & Air Conditioning</strong><p class="muted">HVAC controls, refrigerant cycle, diagnosis, service practices, and safety.</p></div>
+<div><strong>A8 — Engine Performance</strong><p class="muted">Fuel, ignition, air induction, emissions, sensors, scan data, and driveability diagnosis.</p></div>
+<div><strong>A9 — Light Vehicle Diesel Engines</strong><p class="muted">Diesel fundamentals, fuel systems, air management, emissions, and diagnosis.</p></div>
+</div>
+<div class="feedback"><strong>Master Automobile Technician goal:</strong> ASE recognizes technicians who pass A1 through A8 and meet the applicable experience requirements as Master Automobile Technicians. A9 is an additional certification area, not a requirement for that Master status.</div>
+<p class="muted">ASE's published 2026 information says the A1–A9 repair-technician experience requirement is generally two years full-time or part-time equivalent; appropriate vocational training may substitute for up to half, subject to ASE review and documentation. Passing an ASE test alone does not grant certification before the experience requirement is met. Requirements can change, so verify them directly with ASE before registering.</p>
+<div class="row">
+<a href="https://ase.com/tests/a1-a9/" target="_blank" rel="noopener" style="color:var(--accent)">Official ASE A1–A9 tests ↗</a>
+<a href="https://ase.com/work-experience/" target="_blank" rel="noopener" style="color:var(--accent)">ASE work experience rules ↗</a>
+<a href="https://www.ase.com/ase-study-guides/" target="_blank" rel="noopener" style="color:var(--accent)">Official ASE study guides ↗</a>
+</div>
+</div>
+<div class="card">
+<div class="eyebrow">Academy completion standard</div>
+<h2>What earning an academy certificate means</h2>
+<p class="muted">When she completes all course modules, passes the academy's original practice assessments, and demonstrates required simulated and documented hands-on competencies, the academy can award its own certificate of completion. It can say “ASE-aligned training” where accurate, but it must never say “ASE certified,” use ASE's credential as its own, or imply ASE endorses this academy.</p>
+<p class="muted">The path to an actual ASE credential remains: prepare, register with ASE, pass the relevant official test, document qualifying experience or approved training substitution, and receive certification from ASE.</p>
+</div>
+</section>
+
+</main>
+<footer>Educational training tool. Simulations are simplified teaching models—not vehicle-specific repair instructions. Use proper service information, safety equipment, and supervision for real repairs. Your learning progress is saved in this browser on this device.</footer>
+<script>
+const lessons=[
+{t:"1. Powertrain basics",p:"The engine creates rotating torque. The transmission changes the relationship between engine speed and output speed. The final drive and differential deliver torque to the wheels.",steps:["Engine: makes torque by turning the crankshaft.","Transmission: provides gear ratios so the engine can work across different speeds and loads.","Differential: sends torque to the drive wheels and allows them to rotate at different speeds in a turn."],q:"What is the transmission's main job?",a:["Make fuel","Change the ratio between engine speed and wheel-drive speed","Steer the front wheels"],c:1,h:"Think about why a car needs low gears to start moving and higher gears at road speed.",e:"Right. Gear ratios let the engine operate usefully while vehicle speed changes."},
+{t:"2. Manual clutch: the connection",p:"A manual clutch is a friction coupling. It connects the engine's flywheel to the transmission input shaft when engaged, and separates them when the driver presses the clutch pedal.",steps:["Pedal released: the pressure plate clamps the clutch disc against the flywheel. Engine torque flows into the gearbox.","Pedal pressed: the release bearing operates the pressure plate mechanism. Clamping force is removed and the disc can stop transmitting engine torque.","The clutch slips briefly while starting from a stop or changing gears, then fully engages."],q:"When is a typical manual clutch engaged?",a:["When the pedal is fully pressed","When the pedal is released","Only when the engine is off"],c:1,h:"The springs in the pressure plate normally clamp the disc unless the pedal mechanism releases them.",e:"Exactly. Pedal released usually means the pressure plate clamps the disc, connecting engine and gearbox."},
+{t:"3. Manual clutch hardware",p:"The clutch assembly has several parts that work together. Their exact design differs between vehicles, but the basic job stays similar.",steps:["Flywheel: bolts to the crankshaft and provides the driving friction surface.","Clutch disc: friction material transfers torque; its hub splines onto the gearbox input shaft.","Pressure plate: spring force clamps the disc to the flywheel.","Throwout/release bearing: transfers release force to the pressure-plate fingers or release mechanism.","Release fork or concentric slave: moves the bearing when the pedal is pressed."],q:"Which part clamps the clutch disc against the flywheel?",a:["Pressure plate","Throwout bearing","Starter motor"],c:0,h:"It is the spring-loaded assembly bolted to the flywheel.",e:"Correct—the pressure plate supplies the clamping force."},
+{t:"4. Hydraulic clutch system",p:"Many vehicles use hydraulics to move the clutch release mechanism. Pressing the pedal moves a piston in the master cylinder. Fluid pressure travels through a line to a slave cylinder, which moves the release fork or bearing.",steps:["Master cylinder: converts pedal movement into hydraulic pressure.","Hydraulic line: carries the fluid pressure.","Slave cylinder: converts hydraulic pressure back into movement.","Fluid: use only the type specified by the manufacturer. Some systems share a brake-fluid reservoir; others have a separate reservoir."],q:"What does the master cylinder do?",a:["Turns the driveshaft","Creates hydraulic pressure from pedal movement","Lubricates the clutch disc"],c:1,h:"It is the cylinder connected to the clutch pedal.",e:"Yes. The master cylinder turns pedal force into hydraulic pressure."},
+{t:"5. Automatic: torque converter",p:"A conventional automatic commonly uses a torque converter instead of a driver-operated dry clutch. Fluid moving inside the converter transfers engine torque to the transmission.",steps:["Impeller/pump: connected to the engine and throws transmission fluid outward.","Turbine: fluid strikes its blades and turns the transmission input.","Stator: redirects returning fluid to improve torque multiplication at low speeds.","Lockup clutch: in many modern designs, mechanically reduces converter slip during suitable cruising conditions."],q:"What transfers torque through a conventional torque converter?",a:["Moving transmission fluid","A manual clutch pedal","The exhaust manifold"],c:0,h:"The converter is filled with automatic transmission fluid, and its rotating parts move that fluid.",e:"That's it. Fluid flow transfers torque between the impeller and turbine."},
+{t:"6. Automatic gear changes",p:"The torque converter is not the whole transmission. Many automatics use planetary gearsets and hydraulically controlled clutch packs to create different gear ratios.",steps:["Planetary gearsets contain a sun gear, planet gears, a carrier, and a ring gear.","Internal clutch packs connect or hold selected geartrain members.","Hydraulic pressure applies the friction elements; electronic controls often command solenoids to manage that pressure.","The transmission control system chooses ratios based on speed, load, throttle, and other inputs."],q:"In many conventional automatics, what selects and holds gear ratios?",a:["Only the torque converter","Internal clutch packs and planetary gearsets","The radiator fan"],c:1,h:"The converter transfers engine power in; the geartrain and friction elements create the ratios.",e:"Correct. The converter couples engine to transmission, while the internal geartrain and clutches make the gear ratios."}
+];
+let current=0,done=new Set(JSON.parse(localStorage.getItem("fgDone")||"[]")),xp=Number(localStorage.getItem("fgXP")||0),attempts=0,clutch=false;
+const $=id=>document.getElementById(id);
+function stats(){$("points").textContent=xp+" XP";$("completed").textContent=done.size+" lessons completed";$("lessonProgress").style.width=(done.size/lessons.length*100)+"%"}
+function showLesson(i){current=i;attempts=0;let l=lessons[i];$("lessonNav").innerHTML=lessons.map((x,j)=>`<button class="${j===i?'active':''}" data-lesson="${j}">${j+1}</button>`).join("");$("lessonBody").innerHTML=`<h3>${l.t}</h3><p class="muted">${l.p}</p>${l.steps.map(s=>`<div class="step">${s}</div>`).join("")}<div class="card" style="background:#111b22"><h3>Quick practice</h3><p>${l.q}</p><div id="answers">${l.a.map((a,j)=>`<button class="answer" data-answer="${j}">${String.fromCharCode(65+j)}. ${a}</button>`).join("")}</div><p class="muted" id="hint"></p><div class="feedback" id="feedback">Choose the answer you think is right. If you miss it, you can try again.</div><div class="row" style="margin-top:10px"><button id="showHint">💡 Hint</button><button class="primary" id="next" disabled>${i===lessons.length-1?'Finish course':'Next lesson →'}</button></div></div>`; $("answers").onclick=e=>{let b=e.target.closest("[data-answer]");if(!b)return;if(Number(b.dataset.answer)===l.c){$("feedback").textContent="🎉 You got it! "+l.e;$("feedback").style.border="1px solid var(--good)";$("next").disabled=false;if(!done.has(i)){done.add(i);xp+=10;localStorage.setItem("fgDone",JSON.stringify([...done]));localStorage.setItem("fgXP",xp);stats()}}else{attempts++;$("feedback").textContent=attempts===1?"Not quite—and that's completely okay. Read the explanation again, then try another answer.":"Still learning! Use the hint or take another look at the lesson. No penalty.";}};$("showHint").onclick=()=>$("hint").textContent="Hint: "+l.h;$("next").onclick=()=>{if(i<lessons.length-1)showLesson(i+1);else{$("feedback").textContent="🏆 You completed the transmission fundamentals course. Revisit any lesson whenever you want.";}}}
+$("lessonNav").addEventListener("click",e=>{let b=e.target.closest("[data-lesson]");if(b)showLesson(+b.dataset.lesson)});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>activate(b.dataset.tab));
+function activate(id){document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hidden",s.id!==id));document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===id)));if(id==="learn"&&!$("lessonBody").innerHTML)showLesson(0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>activate(b.dataset.go));
+$("pedal").onclick=()=>{clutch=!clutch;$("clutchState").textContent=clutch?"disengaged":"engaged";$("flowLabel").textContent=clutch?"Clutch is released: engine drive is interrupted.":"Power can pass through the engaged clutch.";$("powerFlow").style.opacity=clutch?".15":"1";$("pedal").textContent=clutch?"Release clutch pedal":"Press clutch pedal";$("manualFeedback").textContent=clutch?"Pedal pressed: the release mechanism moves the pressure plate, reducing clamping force. The engine can run without driving the gearbox.":"Pedal released: the pressure plate clamps the disc to the flywheel, allowing engine torque to reach the gearbox. In real driving, release smoothly to avoid stalling or excessive clutch slip."};
+$("throttle").oninput=e=>$("throttleValue").textContent=e.target.value+"%";
+document.querySelectorAll("[data-state]").forEach(b=>b.onclick=()=>{let t={idle:"Stopped in Drive: the impeller turns with the engine, but the turbine can turn slowly. Fluid coupling allows the engine to idle while the vehicle is stopped.",launch:"Taking off: the impeller moves fluid against the turbine. The stator redirects returning fluid and can help multiply torque at low vehicle speed.",cruise:"Cruising: impeller and turbine speeds become closer. Many modern converters apply a lockup clutch to reduce slip and heat."};$("autoState").textContent=t[b.dataset.state]});
+
+$("calculateShop").onclick=()=>{
+ const fixed=Math.max(0,Number($("fixedCosts").value)||0);
+ const contribution=Math.max(0,Number($("contribution").value)||0);
+ const hours=Math.max(0,Number($("hours").value)||0);
+ if(contribution<=0){$("shopResult").textContent="Enter a contribution amount greater than zero.";return;}
+ const breakEven=fixed/contribution;
+ const actual=hours*contribution-fixed;
+ $("shopResult").innerHTML=`At $${contribution.toFixed(2)} contribution per billed hour, the shop needs about <strong>${breakEven.toFixed(1)} billed hours</strong> per month to cover the entered fixed costs. At ${hours.toFixed(1)} hours, the simplified result is <strong>${actual>=0?'$'+actual.toFixed(2)+' above break-even':'$'+Math.abs(actual).toFixed(2)+' below break-even'}</strong>.`;
+};
+$("resetShop").onclick=()=>{$("fixedCosts").value=12000;$("contribution").value=85;$("hours").value=160;$("shopResult").textContent="Example reset. Press Calculate to see the estimate.";};
+
+stats();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.warn));}</script>
+</body>
+</html>
